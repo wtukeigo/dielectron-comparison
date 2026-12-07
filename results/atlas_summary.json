@@ -1,0 +1,70 @@
+{
+  "sig_uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.38191334._000001.pool.root.1",
+  "bkg_uri": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37621631._000001.pool.root.1",
+  "sig_cutflow": {
+    "events_processed": 50000,
+    "has_truth_gamstar_ee_pair": 18091,
+    "truth_in_acceptance_pt_cuts": 10912,
+    "resolved_2e_reco": 3941,
+    "resolved_2e_lhloose": 3941,
+    "resolved_2e_lhmedium": 2993,
+    "resolved_2e_lhtight": 2124,
+    "merged_1e_any": 3454,
+    "merged_1e_two_track_os": 859,
+    "merged_1e_single_track": 2490,
+    "merged_cluster_no_ele_two_track": 761,
+    "photon_only_no_ele": 328,
+    "lost_no_em_object": 2428
+  },
+  "bkg_stats": {
+    "events_processed": 20000,
+    "truth_w_ele_in_acc": 10976,
+    "reco_ele_pt20": 9881,
+    "has_fake_os_pair": 215,
+    "single_track_only": 9302
+  },
+  "roc_summary": {
+    "PHYSLITE_Pointing_2trk_and_1trk_GBDT": {
+      "auc": 0.8206998209206124,
+      "tpr_at_fpr10": 0.5892537313432836,
+      "tpr_at_fpr05": 0.48059701492537316
+    },
+    "PHYSLITE_SingleTrack_Pointing_GBDT": {
+      "auc": 0.7418776677653965,
+      "tpr_at_fpr10": 0.42149253731343284,
+      "tpr_at_fpr05": 0.31283582089552237
+    },
+    "SingleVar_E_over_p1": {
+      "auc": 0.6714345482087356,
+      "tpr_at_fpr10": 0.2035820895522388,
+      "tpr_at_fpr05": 0.09074626865671642
+    },
+    "discrete_operating_points": {
+      "n_test_sig_merged1e": 1675,
+      "n_test_bkg_Wenu": 4759,
+      "ATLAS_like_2trk_OS_preselection": {
+        "tpr": 0.2417910447761194,
+        "fpr": 0.022063458709812987,
+        "sig_pass": 405,
+        "bkg_pass": 105
+      },
+      "Legacy_EoverP_gt_1p5_cut": {
+        "tpr": 0.4274626865671642,
+        "fpr": 0.1973103593191847,
+        "sig_pass": 716,
+        "bkg_pass": 939
+      }
+    },
+    "feature_importances_full": {
+      "has_os_pair": 0.010146735364889204,
+      "e_over_p1": 0.10065447739753278,
+      "e_over_p12": 0.12001976785564601,
+      "deta_cl_t1": 0.017703799403535274,
+      "dphi_cl_t1": 0.07092689364816177,
+      "deta_cl_pair": 0.019427829121003947,
+      "dphi_cl_pair": 0.288138252747355,
+      "dz0_pair": 0.30099010387422037,
+      "f1": 0.07199214058765563
+    }
+  }
+}

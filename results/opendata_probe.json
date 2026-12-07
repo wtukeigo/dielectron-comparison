@@ -1,0 +1,657 @@
+{
+  "timestamp_utc": "2026-12-07T01:18:31.681085+00:00",
+  "cms": {
+    "record_id": 69746,
+    "doi": "10.7483/OPENDATA.CMS.WI8U.D6RB",
+    "dataset": "/WJetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM",
+    "uri_xrootd": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16MiniAODv2/WJetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8/MINIAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/00906840-208D-8945-AA2E-4269431269C9.root",
+    "uri_https": "https://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16MiniAODv2/WJetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8/MINIAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/00906840-208D-8945-AA2E-4269431269C9.root",
+    "method": "ROOT (root)",
+    "n_events_in_file": 91035,
+    "n_top_branches": 121,
+    "product_check": {
+      "slimmedElectrons": {
+        "present": true,
+        "matched_branches": [
+          "patElectrons_slimmedElectrons__PAT"
+        ]
+      },
+      "reducedGsfTracks": {
+        "present": true,
+        "matched_branches": [
+          "recoGsfTracks_reducedEgamma_reducedGsfTracks_PAT"
+        ]
+      },
+      "reducedEBRecHits": {
+        "present": true,
+        "matched_branches": [
+          "EcalRecHitsSorted_reducedEgamma_reducedEBRecHits_PAT"
+        ]
+      },
+      "reducedEERecHits": {
+        "present": true,
+        "matched_branches": [
+          "EcalRecHitsSorted_reducedEgamma_reducedEERecHits_PAT"
+        ]
+      },
+      "reducedSuperClusters": {
+        "present": true,
+        "matched_branches": [
+          "recoSuperClusters_reducedEgamma_reducedSuperClusters_PAT"
+        ]
+      },
+      "packedPFCandidates": {
+        "present": true,
+        "matched_branches": [
+          "patPackedCandidates_packedPFCandidates__PAT"
+        ]
+      },
+      "lostTracks": {
+        "present": true,
+        "matched_branches": [
+          "patPackedCandidates_lostTracks__PAT"
+        ]
+      },
+      "lostTracks:eleTracks": {
+        "present": true,
+        "matched_branches": [
+          "patPackedCandidates_lostTracks_eleTracks_PAT"
+        ]
+      },
+      "offlineBeamSpot": {
+        "present": true,
+        "matched_branches": [
+          "recoBeamSpot_offlineBeamSpot__RECO"
+        ]
+      },
+      "offlineSlimmedPrimaryVertices": {
+        "present": true,
+        "matched_branches": [
+          "recoVertexs_offlineSlimmedPrimaryVertices__PAT"
+        ]
+      },
+      "prunedGenParticles": {
+        "present": true,
+        "matched_branches": [
+          "recoGenParticles_prunedGenParticles__PAT"
+        ]
+      },
+      "generator": {
+        "present": true,
+        "matched_branches": [
+          "GenEventInfoProduct_generator__GEN"
+        ]
+      },
+      "slimmedAddPileupInfo": {
+        "present": true,
+        "matched_branches": [
+          "PileupSummaryInfos_slimmedAddPileupInfo__PAT"
+        ]
+      },
+      "fixedGridRhoFastjetAll": {
+        "present": true,
+        "matched_branches": [
+          "double_fixedGridRhoFastjetAllCalo__RECO",
+          "double_fixedGridRhoFastjetAllTmp__RECO",
+          "double_fixedGridRhoFastjetAll__RECO"
+        ]
+      },
+      "TriggerResults_HLT": {
+        "present": true,
+        "matched_branches": [
+          "edmTriggerResults_TriggerResults__HLT"
+        ]
+      },
+      "slimmedPatTrigger": {
+        "present": true,
+        "matched_branches": [
+          "patTriggerObjectStandAlones_slimmedPatTrigger__PAT"
+        ]
+      },
+      "reducedConversions": {
+        "present": true,
+        "matched_branches": [
+          "recoConversions_reducedEgamma_reducedConversions_PAT"
+        ]
+      },
+      "slimmedMuons": {
+        "present": true,
+        "matched_branches": [
+          "patMuons_slimmedMuons__PAT"
+        ]
+      },
+      "slimmedJets": {
+        "present": true,
+        "matched_branches": [
+          "patJets_slimmedJetsAK8PFPuppiSoftDropPacked_SubJets_PAT",
+          "patJets_slimmedJetsAK8__PAT",
+          "patJets_slimmedJetsPuppi__PAT",
+          "patJets_slimmedJets__PAT"
+        ]
+      }
+    },
+    "errors": [
+      "uproot https: ImportError: HTTPFileSystem requires \"requests\" and \"aiohttp\" to be installed",
+      "uproot root: ImportError: Install fsspec-xrootd to access xrootd storage system. Note: 'root' is the protocol name for xrootd storage systems, not referring to root directories",
+      "ROOT https: OSError: Failed to open file https://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16MiniAODv2/WJetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8/MINIAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/00906840-208D-8945-AA2E-4269431269C9.root"
+    ]
+  },
+  "atlas": {
+    "record_id": 80012,
+    "doi": "10.7483/OPENDATA.ATLAS.Z2J9.709J",
+    "dataset": "mc20_13TeV_MC_PowhegPythia8EvtGen_NNLOPS_nnlo_30_ggH125_gamstargam (DAOD_PHYSLITE)",
+    "uri_xrootd": "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.38191334._000001.pool.root.1",
+    "uri_https": "https://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.38191334._000001.pool.root.1",
+    "method": "ROOT (root)",
+    "n_events_in_file": 50000,
+    "n_total_branches": 1431,
+    "n_AnalysisElectrons_branches": 45,
+    "AnalysisElectrons_branches": [
+      "AnalysisElectrons",
+      "AnalysisElectronsAux.",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsECIDS",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsECIDSResult",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHLoose",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHLooseBL",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHLooseBLIsEMValue",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHLooseIsEMValue",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHMedium",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHMediumIsEMValue",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHTight",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHTightIsEMValue",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHVeryLoose",
+      "AnalysisElectronsAuxDyn.DFCommonElectronsLHVeryLooseIsEMValue",
+      "AnalysisElectronsAuxDyn.OQ",
+      "AnalysisElectronsAuxDyn.TruthLink",
+      "AnalysisElectronsAuxDyn.ambiguityLink",
+      "AnalysisElectronsAuxDyn.ambiguityType",
+      "AnalysisElectronsAuxDyn.author",
+      "AnalysisElectronsAuxDyn.caloClusterLinks",
+      "AnalysisElectronsAuxDyn.charge",
+      "AnalysisElectronsAuxDyn.eta",
+      "AnalysisElectronsAuxDyn.f1",
+      "AnalysisElectronsAuxDyn.firstEgMotherPdgId",
+      "AnalysisElectronsAuxDyn.firstEgMotherTruthOrigin",
+      "AnalysisElectronsAuxDyn.firstEgMotherTruthParticleLink",
+      "AnalysisElectronsAuxDyn.firstEgMotherTruthType",
+      "AnalysisElectronsAuxDyn.m",
+      "AnalysisElectronsAuxDyn.neflowisol20",
+      "AnalysisElectronsAuxDyn.phi",
+      "AnalysisElectronsAuxDyn.pt",
+      "AnalysisElectronsAuxDyn.ptcone20_Nonprompt_All_MaxWeightTTVALooseCone_pt1000",
+      "AnalysisElectronsAuxDyn.ptcone20_Nonprompt_All_MaxWeightTTVALooseCone_pt1000_CloseByCorr",
+      "AnalysisElectronsAuxDyn.ptcone20_Nonprompt_All_MaxWeightTTVALooseCone_pt500",
+      "AnalysisElectronsAuxDyn.ptvarcone30_Nonprompt_All_MaxWeightTTVALooseCone_pt1000",
+      "AnalysisElectronsAuxDyn.ptvarcone30_Nonprompt_All_MaxWeightTTVALooseCone_pt1000_CloseByCorr",
+      "AnalysisElectronsAuxDyn.ptvarcone30_Nonprompt_All_MaxWeightTTVALooseCone_pt500",
+      "AnalysisElectronsAuxDyn.topoetcone20",
+      "AnalysisElectronsAuxDyn.topoetcone20_CloseByCorr",
+      "AnalysisElectronsAuxDyn.topoetcone20ptCorrection",
+      "AnalysisElectronsAuxDyn.trackParticleLinks",
+      "AnalysisElectronsAuxDyn.truthOrigin",
+      "AnalysisElectronsAuxDyn.truthParticleLink",
+      "AnalysisElectronsAuxDyn.truthPdgId",
+      "AnalysisElectronsAuxDyn.truthType"
+    ],
+    "n_GSF_or_InDet_branches": 44,
+    "GSF_or_InDet_branches": [
+      "GSFTrackParticles",
+      "GSFTrackParticlesAux.",
+      "GSFTrackParticlesAuxDyn.chiSquared",
+      "GSFTrackParticlesAuxDyn.d0",
+      "GSFTrackParticlesAuxDyn.definingParametersCovMatrixDiag",
+      "GSFTrackParticlesAuxDyn.definingParametersCovMatrixOffDiag",
+      "GSFTrackParticlesAuxDyn.expectInnermostPixelLayerHit",
+      "GSFTrackParticlesAuxDyn.expectNextToInnermostPixelLayerHit",
+      "GSFTrackParticlesAuxDyn.numberOfInnermostPixelLayerHits",
+      "GSFTrackParticlesAuxDyn.numberOfNextToInnermostPixelLayerHits",
+      "GSFTrackParticlesAuxDyn.numberOfPixelHits",
+      "GSFTrackParticlesAuxDyn.numberOfSCTHits",
+      "GSFTrackParticlesAuxDyn.originalTrackParticle",
+      "GSFTrackParticlesAuxDyn.phi",
+      "GSFTrackParticlesAuxDyn.qOverP",
+      "GSFTrackParticlesAuxDyn.theta",
+      "GSFTrackParticlesAuxDyn.vz",
+      "GSFTrackParticlesAuxDyn.z0",
+      "InDetTrackParticles",
+      "InDetTrackParticlesAux.",
+      "InDetTrackParticlesAuxDyn.TTVA_AMVFVertices",
+      "InDetTrackParticlesAuxDyn.TTVA_AMVFWeights",
+      "InDetTrackParticlesAuxDyn.chiSquared",
+      "InDetTrackParticlesAuxDyn.d0",
+      "InDetTrackParticlesAuxDyn.definingParametersCovMatrixDiag",
+      "InDetTrackParticlesAuxDyn.definingParametersCovMatrixOffDiag",
+      "InDetTrackParticlesAuxDyn.numberDoF",
+      "InDetTrackParticlesAuxDyn.numberOfInnermostPixelLayerHits",
+      "InDetTrackParticlesAuxDyn.numberOfPixelDeadSensors",
+      "InDetTrackParticlesAuxDyn.numberOfPixelHits",
+      "InDetTrackParticlesAuxDyn.numberOfPixelHoles",
+      "InDetTrackParticlesAuxDyn.numberOfPixelSharedHits",
+      "InDetTrackParticlesAuxDyn.numberOfSCTDeadSensors",
+      "InDetTrackParticlesAuxDyn.numberOfSCTHits",
+      "InDetTrackParticlesAuxDyn.numberOfSCTHoles",
+      "InDetTrackParticlesAuxDyn.numberOfSCTSharedHits",
+      "InDetTrackParticlesAuxDyn.numberOfTRTHits",
+      "InDetTrackParticlesAuxDyn.numberOfTRTOutliers",
+      "InDetTrackParticlesAuxDyn.phi",
+      "InDetTrackParticlesAuxDyn.qOverP",
+      "InDetTrackParticlesAuxDyn.theta",
+      "InDetTrackParticlesAuxDyn.truthParticleLink",
+      "InDetTrackParticlesAuxDyn.vz",
+      "InDetTrackParticlesAuxDyn.z0"
+    ],
+    "n_egammaCluster_branches": 13,
+    "egammaCluster_branches": [
+      "egammaClusters",
+      "egammaClustersAux.",
+      "egammaClustersAuxDyn.ETA2CALOFRAME",
+      "egammaClustersAuxDyn.ETACALOFRAME",
+      "egammaClustersAuxDyn.PHI2CALOFRAME",
+      "egammaClustersAuxDyn.PHICALOFRAME",
+      "egammaClustersAuxDyn.calE",
+      "egammaClustersAuxDyn.calEta",
+      "egammaClustersAuxDyn.calM",
+      "egammaClustersAuxDyn.calPhi",
+      "egammaClustersAuxDyn.constituentClusterLinks",
+      "egammaClustersAuxDyn.e_sampl",
+      "egammaClustersAuxDyn.eta_sampl"
+    ],
+    "n_AnalysisJets_branches": 39,
+    "AnalysisJets_branches": [
+      "AnalysisJets",
+      "AnalysisJetsAux.",
+      "AnalysisJetsAuxDyn.ActiveArea4vec_eta",
+      "AnalysisJetsAuxDyn.ActiveArea4vec_m",
+      "AnalysisJetsAuxDyn.ActiveArea4vec_phi",
+      "AnalysisJetsAuxDyn.ActiveArea4vec_pt",
+      "AnalysisJetsAuxDyn.ConeTruthLabelID",
+      "AnalysisJetsAuxDyn.DFCommonJets_QGTagger_NTracks",
+      "AnalysisJetsAuxDyn.DFCommonJets_QGTagger_TracksC1",
+      "AnalysisJetsAuxDyn.DFCommonJets_QGTagger_TracksWidth",
+      "AnalysisJetsAuxDyn.DFCommonJets_fJvt",
+      "AnalysisJetsAuxDyn.DetectorEta",
+      "AnalysisJetsAuxDyn.EMFrac",
+      "AnalysisJetsAuxDyn.EnergyPerSampling",
+      "AnalysisJetsAuxDyn.GhostMuonSegmentCount",
+      "AnalysisJetsAuxDyn.GhostTrack",
+      "AnalysisJetsAuxDyn.HadronConeExclExtendedTruthLabelID",
+      "AnalysisJetsAuxDyn.HadronConeExclTruthLabelID",
+      "AnalysisJetsAuxDyn.JVFCorr",
+      "AnalysisJetsAuxDyn.JetConstitScaleMomentum_eta",
+      "AnalysisJetsAuxDyn.JetConstitScaleMomentum_m",
+      "AnalysisJetsAuxDyn.JetConstitScaleMomentum_phi",
+      "AnalysisJetsAuxDyn.JetConstitScaleMomentum_pt",
+      "AnalysisJetsAuxDyn.NNJvtPass",
+      "AnalysisJetsAuxDyn.NumTrkPt1000",
+      "AnalysisJetsAuxDyn.NumTrkPt500",
+      "AnalysisJetsAuxDyn.PSFrac",
+      "AnalysisJetsAuxDyn.PartonTruthLabelID",
+      "AnalysisJetsAuxDyn.SumPtChargedPFOPt500",
+      "AnalysisJetsAuxDyn.SumPtTrkPt500",
+      "AnalysisJetsAuxDyn.Timing",
+      "AnalysisJetsAuxDyn.TrackWidthPt1000",
+      "AnalysisJetsAuxDyn.Width",
+      "AnalysisJetsAuxDyn.btaggingLink",
+      "AnalysisJetsAuxDyn.eta",
+      "AnalysisJetsAuxDyn.isJvtHS",
+      "AnalysisJetsAuxDyn.m",
+      "AnalysisJetsAuxDyn.phi",
+      "AnalysisJetsAuxDyn.pt"
+    ],
+    "n_AnalysisPhotons_branches": 29,
+    "truth_sample_branches": [
+      "AnalysisElectronsAuxDyn.TruthLink",
+      "AnalysisElectronsAuxDyn.firstEgMotherTruthOrigin",
+      "AnalysisElectronsAuxDyn.firstEgMotherTruthParticleLink",
+      "AnalysisElectronsAuxDyn.firstEgMotherTruthType",
+      "AnalysisSiHitElectronsAuxDyn.firstEgMotherTruthOrigin",
+      "AnalysisSiHitElectronsAuxDyn.firstEgMotherTruthType",
+      "TruthBSM",
+      "TruthBSMAux.",
+      "TruthBSMWithDecayParticles",
+      "TruthBSMWithDecayParticlesAux.",
+      "TruthBSMWithDecayVertices",
+      "TruthBSMWithDecayVerticesAux.",
+      "TruthBoson",
+      "TruthBosonAux.",
+      "TruthBosonAuxDyn.Classification",
+      "TruthBosonAuxDyn.barcode",
+      "TruthBosonAuxDyn.childLinks",
+      "TruthBosonAuxDyn.classifierParticleOrigin",
+      "TruthBosonAuxDyn.classifierParticleOutCome",
+      "TruthBosonAuxDyn.classifierParticleType",
+      "TruthBosonAuxDyn.decayVtxLink",
+      "TruthBosonAuxDyn.e",
+      "TruthBosonAuxDyn.m",
+      "TruthBosonAuxDyn.parentLinks",
+      "TruthBosonAuxDyn.pdgId",
+      "TruthBosonAuxDyn.polarizationPhi",
+      "TruthBosonAuxDyn.polarizationTheta",
+      "TruthBosonAuxDyn.prodVtxLink",
+      "TruthBosonAuxDyn.px",
+      "TruthBosonAuxDyn.py",
+      "TruthBosonAuxDyn.pz",
+      "TruthBosonAuxDyn.status",
+      "TruthBosonsWithDecayParticles",
+      "TruthBosonsWithDecayParticlesAux.",
+      "TruthBosonsWithDecayParticlesAuxDyn.Classification",
+      "TruthBosonsWithDecayParticlesAuxDyn.barcode",
+      "TruthBosonsWithDecayParticlesAuxDyn.classifierParticleOrigin",
+      "TruthBosonsWithDecayParticlesAuxDyn.classifierParticleOutCome",
+      "TruthBosonsWithDecayParticlesAuxDyn.classifierParticleType",
+      "TruthBosonsWithDecayParticlesAuxDyn.decayVtxLink"
+    ],
+    "variable_checks": {
+      "Reta": {
+        "present": true,
+        "n_matches": 2,
+        "sample": [
+          "AnalysisJetsAuxDyn.DetectorEta",
+          "AnalysisLargeRJetsAuxDyn.DetectorEta"
+        ]
+      },
+      "Rphi": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "weta2": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "eratio": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "Eratio": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "f1": {
+        "present": true,
+        "n_matches": 4,
+        "sample": [
+          "AnalysisElectronsAuxDyn.f1",
+          "AnalysisLargeRJetsAuxDyn.ECF1",
+          "AnalysisPhotonsAuxDyn.f1",
+          "TruthEventsAuxDyn.XF1"
+        ]
+      },
+      "f3": {
+        "present": true,
+        "n_matches": 1,
+        "sample": [
+          "AnalysisLargeRJetsAuxDyn.ECF3"
+        ]
+      },
+      "Rhad": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "wtots1": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "wstot": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "deltaEta1": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "deltaPhi2": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "deltaPhiRescaled": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "eProbabilityHT": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "TRT": {
+        "present": true,
+        "n_matches": 5,
+        "sample": [
+          "CombinedMuonTrackParticlesAuxDyn.numberOfTRTHits",
+          "CombinedMuonTrackParticlesAuxDyn.numberOfTRTOutliers",
+          "EventInfoAuxDyn.trtFlags",
+          "InDetTrackParticlesAuxDyn.numberOfTRTHits",
+          "InDetTrackParticlesAuxDyn.numberOfTRTOutliers"
+        ]
+      },
+      "d0": {
+        "present": true,
+        "n_matches": 148,
+        "sample": [
+          "AnalysisSiHitElectronsAuxDyn.d0Normalized",
+          "AnalysisTrigMatch_HLT_2e12_lhloose_nod0_mu10",
+          "AnalysisTrigMatch_HLT_2e12_lhloose_nod0_mu10Aux.",
+          "AnalysisTrigMatch_HLT_2e12_lhloose_nod0_mu10AuxDyn.TrigMatchedObjects",
+          "AnalysisTrigMatch_HLT_2e12_lhvloose_nod0_L12EM10VH"
+        ]
+      },
+      "z0": {
+        "present": true,
+        "n_matches": 30,
+        "sample": [
+          "AnalysisSiHitElectronsAuxDyn.z0stheta",
+          "AnalysisTrigMatch_HLT_mu4_j15_bperf_split_dr05_dz02",
+          "AnalysisTrigMatch_HLT_mu4_j15_bperf_split_dr05_dz02Aux.",
+          "AnalysisTrigMatch_HLT_mu4_j15_bperf_split_dr05_dz02AuxDyn.TrigMatchedObjects",
+          "AnalysisTrigMatch_HLT_mu4_j25_bperf_split_dr05_dz02"
+        ]
+      },
+      "qOverP": {
+        "present": true,
+        "n_matches": 5,
+        "sample": [
+          "CombinedMuonTrackParticlesAuxDyn.qOverP",
+          "ExtrapolatedMuonTrackParticlesAuxDyn.qOverP",
+          "GSFTrackParticlesAuxDyn.qOverP",
+          "InDetTrackParticlesAuxDyn.qOverP",
+          "MuonSpectrometerTrackParticlesAuxDyn.qOverP"
+        ]
+      },
+      "numberOfInnermostPixelLayerHits": {
+        "present": true,
+        "n_matches": 2,
+        "sample": [
+          "GSFTrackParticlesAuxDyn.numberOfInnermostPixelLayerHits",
+          "InDetTrackParticlesAuxDyn.numberOfInnermostPixelLayerHits"
+        ]
+      },
+      "numberOfPixelHits": {
+        "present": true,
+        "n_matches": 3,
+        "sample": [
+          "CombinedMuonTrackParticlesAuxDyn.numberOfPixelHits",
+          "GSFTrackParticlesAuxDyn.numberOfPixelHits",
+          "InDetTrackParticlesAuxDyn.numberOfPixelHits"
+        ]
+      },
+      "numberOfSCTHits": {
+        "present": true,
+        "n_matches": 3,
+        "sample": [
+          "CombinedMuonTrackParticlesAuxDyn.numberOfSCTHits",
+          "GSFTrackParticlesAuxDyn.numberOfSCTHits",
+          "InDetTrackParticlesAuxDyn.numberOfSCTHits"
+        ]
+      },
+      "trackParticleLinks": {
+        "present": true,
+        "n_matches": 4,
+        "sample": [
+          "AnalysisElectronsAuxDyn.trackParticleLinks",
+          "FourLeptonVerticesAuxDyn.trackParticleLinks",
+          "GSFConversionVerticesAuxDyn.trackParticleLinks",
+          "PrimaryVerticesAuxDyn.trackParticleLinks"
+        ]
+      },
+      "caloClusterLinks": {
+        "present": true,
+        "n_matches": 2,
+        "sample": [
+          "AnalysisElectronsAuxDyn.caloClusterLinks",
+          "AnalysisPhotonsAuxDyn.caloClusterLinks"
+        ]
+      },
+      "calE": {
+        "present": true,
+        "n_matches": 12,
+        "sample": [
+          "AnalysisJetsAuxDyn.JetConstitScaleMomentum_eta",
+          "AnalysisJetsAuxDyn.JetConstitScaleMomentum_m",
+          "AnalysisJetsAuxDyn.JetConstitScaleMomentum_phi",
+          "AnalysisJetsAuxDyn.JetConstitScaleMomentum_pt",
+          "AnalysisLargeRJetsAuxDyn.JetConstitScaleMomentum_eta"
+        ]
+      },
+      "calEta": {
+        "present": true,
+        "n_matches": 1,
+        "sample": [
+          "egammaClustersAuxDyn.calEta"
+        ]
+      },
+      "calPhi": {
+        "present": true,
+        "n_matches": 1,
+        "sample": [
+          "egammaClustersAuxDyn.calPhi"
+        ]
+      },
+      "EMFrac": {
+        "present": true,
+        "n_matches": 1,
+        "sample": [
+          "AnalysisJetsAuxDyn.EMFrac"
+        ]
+      },
+      "FracSamplingMax": {
+        "present": false,
+        "n_matches": 0,
+        "sample": []
+      },
+      "NumTrkPt500": {
+        "present": true,
+        "n_matches": 1,
+        "sample": [
+          "AnalysisJetsAuxDyn.NumTrkPt500"
+        ]
+      },
+      "GhostTrack": {
+        "present": true,
+        "n_matches": 1,
+        "sample": [
+          "AnalysisJetsAuxDyn.GhostTrack"
+        ]
+      },
+      "Width": {
+        "present": true,
+        "n_matches": 3,
+        "sample": [
+          "AnalysisJetsAuxDyn.DFCommonJets_QGTagger_TracksWidth",
+          "AnalysisJetsAuxDyn.TrackWidthPt1000",
+          "AnalysisJetsAuxDyn.Width"
+        ]
+      },
+      "DFCommonElectronsLHLoose": {
+        "present": true,
+        "n_matches": 4,
+        "sample": [
+          "AnalysisElectronsAuxDyn.DFCommonElectronsLHLoose",
+          "AnalysisElectronsAuxDyn.DFCommonElectronsLHLooseBL",
+          "AnalysisElectronsAuxDyn.DFCommonElectronsLHLooseBLIsEMValue",
+          "AnalysisElectronsAuxDyn.DFCommonElectronsLHLooseIsEMValue"
+        ]
+      },
+      "DFCommonElectronsLHMedium": {
+        "present": true,
+        "n_matches": 2,
+        "sample": [
+          "AnalysisElectronsAuxDyn.DFCommonElectronsLHMedium",
+          "AnalysisElectronsAuxDyn.DFCommonElectronsLHMediumIsEMValue"
+        ]
+      },
+      "DFCommonElectronsLHTight": {
+        "present": true,
+        "n_matches": 2,
+        "sample": [
+          "AnalysisElectronsAuxDyn.DFCommonElectronsLHTight",
+          "AnalysisElectronsAuxDyn.DFCommonElectronsLHTightIsEMValue"
+        ]
+      },
+      "topoetcone20": {
+        "present": true,
+        "n_matches": 9,
+        "sample": [
+          "AnalysisElectronsAuxDyn.topoetcone20",
+          "AnalysisElectronsAuxDyn.topoetcone20_CloseByCorr",
+          "AnalysisElectronsAuxDyn.topoetcone20ptCorrection",
+          "AnalysisMuonsAuxDyn.topoetcone20",
+          "AnalysisMuonsAuxDyn.topoetcone20_CloseByCorr"
+        ]
+      },
+      "ptvarcone20": {
+        "present": true,
+        "n_matches": 1,
+        "sample": [
+          "AnalysisMuonsAuxDyn.ptvarcone20"
+        ]
+      },
+      "ptvarcone30": {
+        "present": true,
+        "n_matches": 9,
+        "sample": [
+          "AnalysisElectronsAuxDyn.ptvarcone30_Nonprompt_All_MaxWeightTTVALooseCone_pt1000",
+          "AnalysisElectronsAuxDyn.ptvarcone30_Nonprompt_All_MaxWeightTTVALooseCone_pt1000_CloseByCorr",
+          "AnalysisElectronsAuxDyn.ptvarcone30_Nonprompt_All_MaxWeightTTVALooseCone_pt500",
+          "AnalysisMuonsAuxDyn.ptvarcone30",
+          "AnalysisMuonsAuxDyn.ptvarcone30_Nonprompt_All_MaxWeightTTVA_pt1000"
+        ]
+      },
+      "truthType": {
+        "present": true,
+        "n_matches": 8,
+        "sample": [
+          "AnalysisElectronsAuxDyn.firstEgMotherTruthType",
+          "AnalysisElectronsAuxDyn.truthType",
+          "AnalysisMuonsAuxDyn.truthType",
+          "AnalysisPhotonsAuxDyn.truthType",
+          "AnalysisSiHitElectronsAuxDyn.firstEgMotherTruthType"
+        ]
+      },
+      "truthOrigin": {
+        "present": true,
+        "n_matches": 8,
+        "sample": [
+          "AnalysisElectronsAuxDyn.firstEgMotherTruthOrigin",
+          "AnalysisElectronsAuxDyn.truthOrigin",
+          "AnalysisMuonsAuxDyn.truthOrigin",
+          "AnalysisPhotonsAuxDyn.truthOrigin",
+          "AnalysisSiHitElectronsAuxDyn.firstEgMotherTruthOrigin"
+        ]
+      }
+    },
+    "errors": [
+      "uproot https: ImportError: HTTPFileSystem requires \"requests\" and \"aiohttp\" to be installed",
+      "uproot root: ImportError: Install fsspec-xrootd to access xrootd storage system. Note: 'root' is the protocol name for xrootd storage systems, not referring to root directories",
+      "ROOT https: OSError: Failed to open file https://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.38191334._000001.pool.root.1"
+    ]
+  }
+}

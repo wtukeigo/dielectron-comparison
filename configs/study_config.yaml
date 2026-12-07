@@ -1,0 +1,78 @@
+# Configuration for Boosted Dielectron Identification Comparative Study
+project:
+  name: dielectron-comparison
+  repository: "https://github.com/wtukeigo/dielectron-comparison"
+  primary_paper:
+    title: "Highly boosted dielectron identification in proton-proton collisions at sqrt(s) = 13 TeV"
+    journal: "Phys. Rev. D 114, 052004 (2026)"
+    doi: "10.1103/hb72-vjj6"
+    arxiv: "2604.13320"
+
+cms_public_code:
+  repo_url: "https://github.com/SanghyunKo/ZprimeTo4l"
+  commit: "60cf035c16e40d2477dbca5541b693a57da34ead"
+  local_checkout: "external/ZprimeTo4l"
+  cmssw_target_release: "CMSSW_10_6_39"
+  opendata_container_image: "docker.io/cmsopendata/cmssw_10_6_30-slc7_amd64_gcc700:latest"
+  global_tag_ul16_mc: "106X_mcRun2_asymptotic_v17"
+  working_points:
+    20UL16APV:
+      HasTrk: 0.583
+      NoneEt2: 0.674
+    20UL16:
+      HasTrk: 0.606
+      NoneEt2: 0.667
+    20UL17:
+      HasTrk: 0.580
+      NoneEt2: 0.632
+    20UL18:
+      HasTrk: 0.595
+      NoneEt2: 0.625
+  single_track_dpt_over_pt_max: 0.5
+  barrel_sc_eta_max_training: 1.4442
+  barrel_sc_eta_max_producer: 1.5
+
+signal_benchmarks:
+  process: "pp -> X -> YY -> 4e"
+  mass_points_gev:
+    - {mX: 250, mY: 1}
+    - {mX: 250, mY: 10}
+    - {mX: 750, mY: 1}
+    - {mX: 750, mY: 10}
+    - {mX: 2000, mY: 1}
+    - {mX: 2000, mY: 10}
+  pilot_events_per_point: 1000
+
+opendata_verified_files:
+  cms_ul16_wjets_miniaodsim:
+    recid: 69746
+    doi: "10.7483/OPENDATA.CMS.WI8U.D6RB"
+    dataset: "/WJetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM"
+    xrootd_uri: "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16MiniAODv2/WJetsToLNu_TuneCP5_13TeV-madgraphMLM-pythia8/MINIAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/00906840-208D-8945-AA2E-4269431269C9.root"
+    n_events_file: 91035
+  atlas_mc20_ggh_gamstargam_physlite:
+    recid: 80012
+    doi: "10.7483/OPENDATA.ATLAS.Z2J9.709J"
+    dataset: "mc20_13TeV_MC_PowhegPythia8EvtGen_NNLOPS_nnlo_30_ggH125_gamstargam"
+    xrootd_uri: "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.38191334._000001.pool.root.1"
+    n_events_file: 50000
+  atlas_mc20_wenu_physlite:
+    recid: 80010
+    doi: "10.7483/OPENDATA.ATLAS.K5SU.X65Y"
+    dataset: "mc20_13TeV_MC_Sh_2211_Wenu_maxHTpTV2_CVetoBVeto"
+    xrootd_uri: "root://eospublic.cern.ch//eos/opendata/atlas/rucio/mc20_13TeV/DAOD_PHYSLITE.37621631._000001.pool.root.1"
+
+atlas_physlite_analysis:
+  pilot_max_events_signal: 50000
+  pilot_max_events_background: 20000
+  seed: 20261207
+  truth_match_dr: 0.15
+  merged_track_match_dr: 0.4
+  barrel_eta_max: 2.37
+  crack_eta_min: 1.37
+  crack_eta_max: 1.52
+  min_cluster_pt_gev: 20.0
+  min_track_pt_gev: 5.0
+  min_si_hits: 7
+  min_ibl_hits: 1
+  max_dz0_sintheta_mm: 0.5

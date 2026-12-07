@@ -1,0 +1,9 @@
+era,category,n_features,n_trees,max_depth,n_internal_nodes,n_leaves,working_point
+20UL16APV,HasTrk,6,72,2,210,282,0.583
+20UL16APV,NoneEt2,5,394,4,3593,3987,0.674
+20UL16,HasTrk,6,39,4,290,329,0.606
+20UL16,NoneEt2,5,269,4,2426,2695,0.667
+20UL17,HasTrk,6,58,4,556,614,0.58
+20UL17,NoneEt2,5,119,4,887,1006,0.632
+20UL18,HasTrk,6,125,4,1371,1496,0.595
+20UL18,NoneEt2,5,394,4,3443,3837,0.625
