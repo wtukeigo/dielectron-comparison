@@ -32,6 +32,7 @@ bash scripts/cmssw/setup_and_run_pilot.sh
 | `docs/research-plan.md` | 研究計画・仮説・評価指標・マイルストーン |
 | `docs/references-and-datasets.md` | 一次文献・公開コード・CERN Open Data 出典一覧 |
 | `docs/colloquium-results-and-limitations.md` | コロキウム発表向けの結果と限界の日本語解説 |
+| `docs/five-method-comparison.md` | **5手法横断比較レポート**（旧CMS 2015・新CMS 2026・ATLAS 2021/2023/2026、2信号領域・背景3種分離） |
 | `docs/current-status.md`, `decisions.md`, `experiment-log.md` | 進捗・意思決定ログ（`D-001`〜）・実験ログ（`E-001`〜） |
 | `src/cms_merged_bdt.py` | 公開 CMS XML 8 本＋CSV 8 本の厳密スタンドアロン評価器（`ROOT::TMVA::Reader` と $<10^{-6}$ 一致検証済） |
 | `tests/test_cms_merged_bdt.py` | 単体テスト＋`ROOT::TMVA::Reader` クロスチェック |
@@ -40,6 +41,8 @@ bash scripts/cmssw/setup_and_run_pilot.sh
 | `scripts/analyze_atlas_physlite.py` | ATLAS Geant4 `DAOD_PHYSLITE` ($H\to\gamma^*\gamma\to e^+e^-\gamma$ vs $W\to e\nu$) 定量解析 |
 | `scripts/analyze_cms_signal_kinematics.py` | $pp\to X\to YY\to 4e$ 6 質量点パイロット運動学（各 1,000 事象） |
 | `scripts/make_comparison_plots.py` | 学術プロット 5 種（ベクター PDF + 300 dpi PNG）一括生成 |
+| `scripts/run_five_method_comparison.py` | 5手法横断比較（低質量・高 $p_T$ $Z$ 2領域＋背景3種、3分割評価） |
+| `scripts/make_five_method_plots.py` | 5手法比較の日本語コロキウム図 2 種（`fig6`, `fig7`）生成 |
 | `scripts/cmssw/` | Linux x86_64 `CMSSW_10_6_39` ビルド・MiniAODSIM パイロット・FWLite 集計スクリプト |
 | `results/` | 検証 JSON・集計 CSV（再現可能な解析結果） |
 | `plots/` | 比較プロット 5 種（`fig1`〜`fig5` の `.pdf` / `.png`） |
@@ -80,3 +83,5 @@ Python 3.12+, ROOT 6 (with PyROOT / TMVA / XRootD), NumPy, SciPy, scikit-learn, 
 | `plots/fig3_atlas_eff_vs_dr_and_topology.{pdf,png}` | Real ATLAS Geant4 `DAOD_PHYSLITE` ($H\to\gamma^*\gamma\to e^+e^-\gamma$) efficiency vs. $\Delta R(e^+e^-)$ & exclusive topology breakdown |
 | `plots/fig4_atlas_eff_kinematics_and_roc.{pdf,png}` | Efficiency vs. $p_T, m_{ee}, z$ and held-out candidate-level approximate PHYSLITE pointing ROC |
 | `plots/fig5_phase_space_map.{pdf,png}` | Truth $\Delta R(e^+e^-)$ phase-space overlap between CMS $X\to YY\to 4e$ benchmarks and ATLAS $H\to\gamma^*\gamma$ |
+| `plots/fig6_five_method_eff_vs_dr.{pdf,png}` | 5-method combined recovery efficiency vs. truth $\Delta R_{ee}$ (4 matched panels: low-mass & high-$p_T$ $Z$, preselection & 10% FPR surrogate ID) |
+| `plots/fig7_five_method_summary_and_bkg.{pdf,png}` | 5-method summary recovery efficiency and background FPR split by species (single $e$, QCD jet, prompt $\gamma$) |
