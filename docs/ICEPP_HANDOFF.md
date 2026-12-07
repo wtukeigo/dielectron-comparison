@@ -84,7 +84,75 @@ bash scripts/cmssw/setup_and_run_pilot.sh
 
 ---
 
-## （任意・余力がある場合）追加実験案
+## Step 5: 本番キャンペーン — CMS Geant4 FullSim 信号 MC 生成＋背景 3 種＋5手法一括抽出
+
+実 CMS 検出器（`CMSSW_10_6_39`, Geant4 FullSim `NoPileUp`）上で **公式 `ZprimeTo4l` 実装（M2a/M2b）と他 4 手法を同一の生成電子対分母で高統計比較する**ためのターンキースクリプト `scripts/cmssw/run_icepp_cms_campaign.sh` を用意しました。
+
+- すべての信号サンプルは CMSSW 内蔵の `Pythia8GeneratorFilter`（`TuneCP5`）を使用するため、**外部グリッドパックや追加ダウンロードは一切不要**です。
+- 中間の大容量 ROOT（`GEN-SIM`, `RAW`, `MINIAODSIM`）は CSV/JSON 抽出直後に自動削除するため、**ディスク消費はピーク時でも 2〜3 GB 程度**に収まります。
+- 既存のビルド済み `WORK_DIR` をそのまま指定すればビルドはスキップされます。
+
+### 5.1 まず 2 分のスモークテスト（必須推奨）
+
+最初に各 20 事象だけ流して、エラー 0 での完走と 1 事象あたりの実行秒数を確認します：
+
+```bash
+cd dielectron-comparison
+git pull
+
+WORK_DIR=<前回と同じ作業ディレクトリ> \
+MODE=smoke \
+NPROC=8 \
+bash scripts/cmssw/run_icepp_cms_campaign.sh
+```
+
+完了後に作成される `cms_campaign_smoke_fullsim.zip` がエラー 0 であれば、そのまま本番統計へ進めます。
+
+### 5.2 本番 A：公式 CMS 2016 UL 背景 3 種（シミュレーション不要、計 25〜30 分）
+
+CERN Open Data の公式 CMS Geant4 FullSim MiniAODSIM から、単電子（`WJetsToLNu_HT-600To800` 30,000 事象）・QCD ジェット（`QCD_HT500to700` 20,000 事象）・即発光子（`GJets_HT-600ToInf` 20,000 事象）の 3 種を XRootD ストリーミングで一括評価します：
+
+```bash
+WORK_DIR=<前回と同じ作業ディレクトリ> \
+MODE=bkg \
+NPROC=8 \
+bash scripts/cmssw/run_icepp_cms_campaign.sh
+```
+
+出力アーカイブ: `$WORK_DIR/cms_campaign_bkg_fullsim/cms_campaign_bkg_fullsim.zip`
+
+### 5.3 本番 B：CMS Geant4 FullSim 信号 MC 生成（統計的に十分な推奨設定）
+
+- **低質量〜超ブースト $pp\to X\to YY\to 4e$（CMS PRD Fig. 4 の全 6 質量点）**: 各 **2,000 事象**（1 事象あたり 2 対 → **計 24,000 電子対、バレル内 ~18,000 対**、各 $\Delta R$ ビン誤差 $\pm 0.5\text{--}1.5\%$）
+- **高 $p_T$ オンシェル $Z\to e^+e^-$ + jet**: `Zee_pT400` **3,000 事象** ＋ `Zee_pT800` **2,000 事象**（**計 5,000 事象、$p_{T,Z}=450\text{--}2000$ GeV**）
+
+一括実行（8 スレッドで約 3〜5 時間見込み、夜間バックグラウンド実行向き）：
+```bash
+WORK_DIR=<前回と同じ作業ディレクトリ> \
+MODE=signal \
+SIM_MODE=fullsim \
+N_SIG_EVENTS=2000 \
+N_ZEE400_EVENTS=3000 \
+N_ZEE800_EVENTS=2000 \
+NPROC=8 \
+bash scripts/cmssw/run_icepp_cms_campaign.sh
+```
+
+複数ジョブ・複数端末で並列分割して短縮したい場合は、`SAMPLES` で質量点を分けて同時実行できます（例：4 並列なら約 1 時間）：
+```bash
+WORK_DIR=<作業Dir> MODE=signal SAMPLES="mX250_mY1 mX250_mY10" NPROC=4 bash scripts/cmssw/run_icepp_cms_campaign.sh
+WORK_DIR=<作業Dir> MODE=signal SAMPLES="mX750_mY1 mX750_mY10" NPROC=4 bash scripts/cmssw/run_icepp_cms_campaign.sh
+WORK_DIR=<作業Dir> MODE=signal SAMPLES="mX2000_mY1 mX2000_mY10" NPROC=4 bash scripts/cmssw/run_icepp_cms_campaign.sh
+WORK_DIR=<作業Dir> MODE=signal SAMPLES="Zee_pT400 Zee_pT800" NPROC=4 bash scripts/cmssw/run_icepp_cms_campaign.sh
+```
+
+- ※ もし CPU 時間の制約で FullSim が長すぎる場合、`SIM_MODE=fastsim` にすると約 10 倍高速に完走しますが、ECAL 結晶 $U_{5\times5}$ シャワー形状と近接飛跡再構成の再現性のため **第一候補は `SIM_MODE=fullsim`（Geant4 FullSim NoPileUp）** です。
+
+完了後に自動作成される `cms_campaign_bkg_fullsim.zip` と `cms_campaign_signal_fullsim.zip`（各数 MB 程度）を共有いただければ、ローカル側で CMS 実機 5 手法比較図・PRD Fig. 4 再現図・ATLAS vs CMS 対照表まで一気に仕上げます。
+
+---
+
+## （任意・余力がある場合）トラブル時の確認
 
 - **背景統計の拡大**: `MAX_EVENTS=5000` に変えて実行（数分程度）。
 - **エラーが出た場合**: `ZprimeTo4l` の `EgammaAnalysis/ElectronTools` や `EgammaPostRecoTools` ビルドで特定ファイルが失敗した場合は、`pilot_cmsrun.log` または標準エラー出力をそのまま送っていただければこちらでパッチを用意します。
