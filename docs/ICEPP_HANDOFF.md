@@ -47,15 +47,40 @@ apptainer exec -B "$PWD" -B "/tmp/$USER" \
 
 ---
 
-## Step 3: 結果の共有
+## Step 3: 高統計・高 $E_T$ 実行（20,000〜30,000 事象、推奨）
 
-完走すると `$WORK_DIR/pilot_output/` に以下の 3 つの軽量ファイルが生成されます：
+500 事象の動作確認が終わった後、`HasTrk`（Two-track カテゴリ）および $E_T \ge 200$ GeV 領域での 10% FPR 動作点を実測するために、**高 $H_T$ ビンの `WJetsToLNu_HT-600To800`（`recid=69730`、1 ファイル 46,247 事象）**で 30,000 事象実行します。
 
-1. `pilot_summary.json` — 事象数、EB 電子数、`HasTrk` / `NoneEt2` カテゴリ内訳、20UL16 WP（`0.606` / `0.667`）通過率
-2. `pilot_electrons.csv` — 各 EB 電子の入力変数（6 + 5 変数）と CMSSW `GBRForest` BDT スコア（手元のスタンドアロン Python 実装 `src/cms_merged_bdt.py` と 1 事象ずつ厳密照合するため）
-3. `pilot_cmsrun.log` — ビルド・実行ログ（エラーや GlobalTag 警告の有無確認用）
+- すでにビルド済みの `WORK_DIR` をそのまま指定すれば、`CMSSW_10_6_39` と `ZprimeTo4l` のビルドはスキップされます。
+- 想定所要時間: 初期条件 DB 読込 約 7 分 ＋ イベントループ（30,000 事象 @ ~150 事象/秒）約 3〜4 分 ＝ **計 10〜12 分程度**。
+- 出力 EDM ROOT は必須 4 ブランチのみに絞っているため、30,000 事象でも数十〜百 MB 程度、共有用 zip は数 MB 以下です。
 
-この 3 ファイル（合計数百 KB 程度）を共有いただければ、そのまま本リポジトリの `results/` へ取り込んで検証・図表化できます。
+```bash
+git pull
+
+# 既存ビルド済みの WORK_DIR を指定するとビルドをスキップできます
+WORK_DIR=/tmp/$USER/cmssw_dielectron_pilot \
+SAMPLE=wjets_ht600to800 \
+MAX_EVENTS=30000 \
+bash scripts/cmssw/setup_and_run_pilot.sh
+```
+
+完了すると `$WORK_DIR/pilot_output_wjets_ht600to800_30000/dielectron_wjets_ht600to800_30000.zip`（`pilot_summary.json`, `pilot_electrons.csv`, `pilot_cmsrun.log` の 3 点入り）が自動生成されるので、その zip ファイル 1 つを共有してください。
+
+- ※ もし `SAMPLE=wjets_ht600to800` ではなく inclusive 版で 30,000 事象を回す場合は `SAMPLE=wjets_inclusive`、中間 $H_T$ ビンなら `SAMPLE=wjets_ht400to600` を指定できます（全事象処理は `MAX_EVENTS=-1`）。
+- ※ `inspect_pilot_output.py` は `CMSSW_10_6_X` 既定の Python 2.7 (`python`) と Python 3 の両対応に修正済みで、`_numEvent<N>.root` 出力名の自動検出と `prunedGenParticles` に対する truth matching も自動で実行されます。
+
+---
+
+## Step 4: 結果の共有
+
+完走すると `$WORK_DIR/pilot_output_<RUN_TAG>/` に以下の 3 つの軽量ファイルと、それらをまとめた zip アーカイブが生成されます：
+
+1. `pilot_summary.json` — 事象数、EB 電子数、`HasTrk` / `NoneEt2` カテゴリ内訳、truth-matched prompt / $E_T \ge 200$ GeV / `ModHEEP` 別の 20UL16 WP 通過率
+2. `pilot_electrons.csv` — 各 EB 電子の入力変数（6 + 5 変数）、truth matching 情報、および CMSSW `GBRForest` BDT スコア
+3. `pilot_cmsrun.log` — 実行ログ（エラーや GlobalTag 警告の有無確認用）
+
+自動生成された `dielectron_<RUN_TAG>.zip` を共有いただければ、そのままローカル側で厳密照合・プロット化できます。
 
 ---
 

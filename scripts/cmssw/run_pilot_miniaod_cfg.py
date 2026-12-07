@@ -1,7 +1,8 @@
 """CMSSW cmsRun pilot configuration for Phase 2 verification of CMS Merged Electron ID.
 
-Reads verified CERN Open Data CMS 2016 UL MiniAODSIM (WJetsToLNu, recid=69746,
-GlobalTag 106X_mcRun2_asymptotic_v17) over XRootD and runs:
+Reads verified CERN Open Data CMS 2016 UL MiniAODSIM (e.g. WJetsToLNu inclusive
+recid=69746 or WJetsToLNu_HT-600To800 recid=69730, GlobalTag 106X_mcRun2_asymptotic_v17)
+over XRootD and runs:
   1. ModifiedHEEPIDValueMapProducer (primary/secondary track selection + U_{5x5} & modified matching)
   2. ModifiedEcalRecHitIsolationScone
   3. MergedLeptonIDProducer (20UL16 XML + CSV inference for HasTrk & NoneEt2)
@@ -34,7 +35,7 @@ options.register(
     "pilot_merged_id_wjets.root",
     VarParsing.multiplicity.singleton,
     VarParsing.varType.string,
-    "Output EDM/TFileService ROOT file",
+    "Output EDM ROOT file",
 )
 options.maxEvents = 500
 options.parseArguments()
@@ -43,7 +44,9 @@ process = cms.Process("MergedIDPilot")
 
 process.load("Configuration.StandardSequences.EndOfProcess_cff")
 process.load("FWCore.MessageService.MessageLogger_cfi")
-process.MessageLogger.cerr.FwkReport.reportEvery = 100
+process.MessageLogger.cerr.FwkReport.reportEvery = (
+    1000 if (options.maxEvents < 0 or options.maxEvents >= 5000) else 100
+)
 
 process.maxEvents = cms.untracked.PSet(input=cms.untracked.int32(options.maxEvents))
 
